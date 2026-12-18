@@ -9,6 +9,9 @@
         "tauri": "tauri"
     },
     "private": true,
+    "engines": {
+        "node": ">=24"
+    },
     "dependencies": {
         "@angular/cdk": "^20",
         "@angular/common": "^20.1.4",
@@ -37,6 +40,7 @@
         "@angular/cli": "^20.1.4",
         "@angular/compiler-cli": "^20.1.4",
         "@tauri-apps/cli": "^2.12.2",
+        "@types/node": "^24",
         "tailwindcss-animate": "^1.0.7",
         "typescript": "~5.8.3"
     }
