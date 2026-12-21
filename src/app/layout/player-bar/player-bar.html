@@ -1,0 +1,40 @@
+<div class="flex min-w-0 items-center gap-3">
+    <div class="flex size-12 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+        <ng-icon [svg]="icons.cover" size="20" />
+    </div>
+    <div class="min-w-0">
+        <p class="truncate text-sm font-medium">Nichts wird abgespielt</p>
+        <p class="truncate text-xs text-muted-foreground">Wähle einen Titel aus deiner Bibliothek</p>
+    </div>
+</div>
+
+<div class="flex flex-col items-center gap-1.5">
+    <div class="flex items-center gap-2">
+        <button z-button zType="ghost" zSize="icon-sm" disabled aria-label="Zufallswiedergabe">
+            <ng-icon [svg]="icons.shuffle" />
+        </button>
+        <button z-button zType="ghost" zSize="icon-sm" disabled aria-label="Vorheriger Titel">
+            <ng-icon [svg]="icons.previous" />
+        </button>
+        <button z-button zSize="icon" zShape="circle" disabled aria-label="Abspielen">
+            <ng-icon [svg]="icons.play" />
+        </button>
+        <button z-button zType="ghost" zSize="icon-sm" disabled aria-label="Nächster Titel">
+            <ng-icon [svg]="icons.next" />
+        </button>
+        <button z-button zType="ghost" zSize="icon-sm" disabled aria-label="Wiederholen">
+            <ng-icon [svg]="icons.repeat" />
+        </button>
+    </div>
+
+    <div class="flex w-full items-center gap-2 text-xs text-muted-foreground tabular-nums">
+        <span>0:00</span>
+        <div class="h-1 flex-1 rounded-full bg-muted"></div>
+        <span>0:00</span>
+    </div>
+</div>
+
+<div class="flex items-center justify-end gap-2 text-muted-foreground">
+    <ng-icon [svg]="icons.volume" size="18" />
+    <div class="h-1 w-24 rounded-full bg-muted"></div>
+</div>

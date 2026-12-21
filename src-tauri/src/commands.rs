@@ -1,5 +1,3 @@
-// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-
 #[tauri::command]
 pub fn list_files(path: String) -> Result<Vec<String>, String> {
     let path = std::path::Path::new(&path);

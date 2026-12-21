@@ -1,0 +1,11 @@
+<header class="mb-10">
+    <h1 class="text-3xl font-semibold tracking-tight">{{ heading() }}</h1>
+    <p class="mt-1 text-muted-foreground">{{ description() }}</p>
+</header>
+
+<div class="flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed py-24 text-center">
+    <div class="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
+        <ng-icon [svg]="icon()" size="24" />
+    </div>
+    <p class="text-sm text-muted-foreground">Folgt in Phase {{ phase() }}</p>
+</div>

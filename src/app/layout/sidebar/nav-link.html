@@ -1,0 +1,9 @@
+<a
+    [routerLink]="item().path"
+    routerLinkActive="bg-sidebar-accent text-sidebar-accent-foreground"
+    [routerLinkActiveOptions]="{ exact: exact() }"
+    class="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground"
+>
+    <ng-icon [svg]="item().icon" size="18" />
+    {{ item().label }}
+</a>

@@ -1,0 +1,12 @@
+<div class="flex min-h-0 flex-1">
+    <app-sidebar class="w-60 shrink-0" />
+
+    <main class="flex min-w-0 flex-1 flex-col">
+        <div data-tauri-drag-region class="h-12 shrink-0"></div>
+        <div class="min-h-0 flex-1 overflow-y-auto px-10 pb-10">
+            <router-outlet />
+        </div>
+    </main>
+</div>
+
+<app-player-bar />
