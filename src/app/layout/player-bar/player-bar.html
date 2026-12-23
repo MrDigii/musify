@@ -2,10 +2,24 @@
     <div class="flex size-12 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
         <ng-icon [svg]="icons.cover" size="20" />
     </div>
+
     <div class="min-w-0">
-        <p class="truncate text-sm font-medium">Nichts wird abgespielt</p>
-        <p class="truncate text-xs text-muted-foreground">Wähle einen Titel aus deiner Bibliothek</p>
+        @if (player.track(); as track) {
+            <p class="truncate text-sm font-medium">{{ track.title }}</p>
+        } @else {
+            <p class="truncate text-sm font-medium">Nichts wird abgespielt</p>
+        }
+
+        @if (player.error(); as error) {
+            <p class="truncate text-xs text-destructive" [title]="error.message">{{ error | errorMessage }}</p>
+        } @else if (!player.track()) {
+            <p class="truncate text-xs text-muted-foreground">Öffne eine Audiodatei</p>
+        }
     </div>
+
+    <button z-button zType="ghost" zSize="icon-sm" aria-label="Datei öffnen" (click)="player.openFile()">
+        <ng-icon [svg]="icons.openFile" />
+    </button>
 </div>
 
 <div class="flex flex-col items-center gap-1.5">
@@ -16,8 +30,15 @@
         <button z-button zType="ghost" zSize="icon-sm" disabled aria-label="Vorheriger Titel">
             <ng-icon [svg]="icons.previous" />
         </button>
-        <button z-button zSize="icon" zShape="circle" disabled aria-label="Abspielen">
-            <ng-icon [svg]="icons.play" />
+        <button
+            z-button
+            zSize="icon"
+            zShape="circle"
+            [disabled]="!player.track()"
+            [attr.aria-label]="player.isPlaying() ? 'Pausieren' : 'Abspielen'"
+            (click)="player.togglePlayback()"
+        >
+            <ng-icon [svg]="player.isPlaying() ? icons.pause : icons.play" />
         </button>
         <button z-button zType="ghost" zSize="icon-sm" disabled aria-label="Nächster Titel">
             <ng-icon [svg]="icons.next" />
@@ -28,13 +49,30 @@
     </div>
 
     <div class="flex w-full items-center gap-2 text-xs text-muted-foreground tabular-nums">
-        <span>0:00</span>
-        <div class="h-1 flex-1 rounded-full bg-muted"></div>
-        <span>0:00</span>
+        <span class="w-10 text-right">{{ displayedPosition() | duration }}</span>
+        <z-slider
+            aria-label="Position"
+            class="flex-1"
+            [zValue]="positionValue()"
+            [zMax]="player.duration() || 1"
+            [zStep]="0.1"
+            [zDisabled]="!player.duration()"
+            (pointerdown)="startSeekDrag()"
+            (zSlideIndexChange)="previewSeek($event)"
+        />
+        <span class="w-10">{{ player.duration() | duration }}</span>
     </div>
 </div>
 
 <div class="flex items-center justify-end gap-2 text-muted-foreground">
-    <ng-icon [svg]="icons.volume" size="18" />
-    <div class="h-1 w-24 rounded-full bg-muted"></div>
+    <ng-icon [svg]="volumeIcon()" size="18" />
+    <div class="w-24">
+        <z-slider
+            aria-label="Lautstärke"
+            [zValue]="volumeValue()"
+            [zMax]="1"
+            [zStep]="0.01"
+            (zSlideIndexChange)="changeVolume($event)"
+        />
+    </div>
 </div>
